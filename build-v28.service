@@ -1,0 +1,12 @@
+[Unit]
+Description=Build AlmaLinux 8 Live ISO v28
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/tmp
+ExecStart=/usr/bin/unshare --mount --propagation private -- /usr/sbin/livemedia-creator --make-iso --iso-only --iso-name AlmaLinux-8-Live-Custom-v28.iso --no-virt --ks /tmp/almalive-v28.ks --resultdir /tmp/live-build-v28-out --project AlmaLive8Custom --releasever 8 --nomacboot --lorax-templates /tmp/lorax-custom --compression xz
+StandardOutput=journal
+StandardError=journal
+RemainAfterExit=yes

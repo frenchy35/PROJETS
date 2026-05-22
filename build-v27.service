@@ -1,0 +1,11 @@
+[Unit]
+Description=Build AlmaLinux 8 Live ISO v27
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/unshare --mount --propagation private -- /usr/sbin/livemedia-creator --make-iso --iso-only --iso-name AlmaLinux-8-Live-Custom-v27.iso --no-virt --ks /tmp/almalive-v27.ks --resultdir /tmp/live-build-v27-out --project AlmaLive8Custom --releasever 8 --nomacboot --lorax-templates /tmp/lorax-custom --compression xz
+StandardOutput=journal
+StandardError=journal
+RemainAfterExit=yes
